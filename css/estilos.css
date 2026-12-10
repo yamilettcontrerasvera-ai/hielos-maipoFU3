@@ -261,6 +261,37 @@ p {
     padding: 25px;
 }
 
+/* Mejora tras la prueba con usuario externo: movimiento suave al pasar el mouse
+   o al llegar con el teclado (focus-within) */
+.tarjeta-producto,
+.galeria-hielo img {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-producto:hover,
+.tarjeta-producto:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.galeria-hielo img:hover {
+    transform: scale(1.03);
+}
+
+/* Si la persona pidió menos movimiento en su sistema, no se anima */
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta-producto,
+    .galeria-hielo img {
+        transition: none;
+    }
+
+    .tarjeta-producto:hover,
+    .tarjeta-producto:focus-within,
+    .galeria-hielo img:hover {
+        transform: none;
+    }
+}
+
 .tarjeta-producto h3 {
     font-size: 19px;
     margin-top: 0;

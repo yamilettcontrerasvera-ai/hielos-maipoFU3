@@ -4,7 +4,7 @@
 
 | Dato | Detalle |
 | --- | --- |
-| Equipo | **[COMPLETAR: nombre del grupo]** |
+| Equipo | CONTRERAS_VERA (trabajo individual) |
 | Integrante | Yamilett Contreras Vera |
 | Repositorio (público) | https://github.com/yamilettcontrerasvera-ai/hielos-maipoFU3 |
 | Framework | Alpine.js 3.17.5 (archivo local, el mismo de la U2) |
@@ -344,17 +344,17 @@ Todas las peticiones están en `js/api.js` y usan `Accept: application/json` y `
 
 ### Revisión con usuario de prueba externo
 
-> **[COMPLETAR por la estudiante]** Pedir a una persona que no participó en el desarrollo que haga estas tareas sin ayuda.
+Se pidió a una persona que no participó en el desarrollo que hiciera estas tareas sin ayuda, con el Frontend y el Backend Laravel encendidos.
 
 | Dato | Registro |
 | --- | --- |
-| Usuario de prueba | [nombre o rol] |
-| Fecha | [fecha] |
+| Usuario de prueba | Camilo Contreras (hermano de la estudiante, no participó en el desarrollo) |
+| Fecha | 10-12-2026 |
 | Tareas | 1) Enviar una solicitud. 2) Encontrarla en "Consulta de pedidos". 3) Cambiarla a Confirmado. 4) Ver su detalle. 5) Activar el modo noche. |
-| Resultado | [cuántas tareas completó sin ayuda] |
-| Comentario o dificultad | [lo que dijo o donde dudó] |
-| Mejora implementada | [qué se cambió] |
-| Evidencia | [captura antes / después] |
+| Resultado | Realizó las tareas sin ayuda. Dijo que el sitio era muy fácil de usar, que se veía bien y que todo cargaba rápido. |
+| Comentario o dificultad | Encontró el diseño "un poco sencillo" y sugirió que se viera más interactivo. |
+| Mejora implementada | Las tarjetas de productos ahora se elevan con una sombra al pasar el mouse o al llegar con el teclado (`:focus-within`), y las fotos se agrandan levemente. Si el sistema pide reducir el movimiento (`prefers-reduced-motion`), no se anima. Archivo: `css/estilos.css` líneas 264-293. |
+| Evidencia | Antes: `evidencias/U3_18_FOTOS_REALES_HIELO.png` (tarjetas sin efecto). Después: `evidencias/U3_19_MEJORA_TARJETAS_HOVER.png` (tarjeta "Bolsa de 3 kg" elevada). |
 
 ---
 
@@ -419,10 +419,16 @@ Repositorio público: https://github.com/yamilettcontrerasvera-ai/hielos-maipoFU
 | --- | --- |
 | `main` | Versión entregada. |
 | `feature/consulta-pedidos` | Componentes de "Consulta de pedidos" (tabla, filtros, detalle, edición, eliminación) y API simulada. Se unió a `main` con `git merge --no-ff`. |
+| `feature/fotos-hielo` | Fotografías reales de hielo optimizadas. Se unió a `main` con `git merge --no-ff`. |
 
-Historial de commits (`git log --oneline --graph`, captura `evidencias/U3_17_GIT_LOG.png`):
+Historial de commits (`git log --oneline --graph`; la captura `evidencias/U3_17_GIT_LOG.png` muestra los primeros 5 y el historial completo está en GitHub):
 
 ```
+*   Une la rama feature/fotos-hielo a main
+|\
+| * Agrega fotografias reales de hielo optimizadas y actualiza el README
+|/
+* Agrega enlace del repositorio e historial de commits al README
 * README con los 13 puntos de la rubrica y evidencias de pruebas
 *   Une la rama feature/consulta-pedidos a main
 |\
@@ -449,7 +455,7 @@ Cada commit agrupa una parte del proyecto, y la rama `feature/consulta-pedidos` 
 
 **Cómo se tomó la decisión.** La mejora 1 se eligió porque se podía implementar dentro del plazo, sin cambiar el Backend, y reduce errores de mantenimiento. Las mejoras 2 a 4 son más importantes, pero requieren modificar el Backend.
 
-**Participación del equipo.** El proyecto fue desarrollado de forma individual por Yamilett Contreras Vera, a cargo de todas las etapas. **[COMPLETAR si el grupo tiene más integrantes]**
+**Participación del equipo.** El proyecto fue desarrollado de forma individual por Yamilett Contreras Vera, a cargo de todas las etapas.
 
 **Aprendizajes para continuar el proyecto:** guardar las fechas en UTC y convertirlas al mostrarlas; acordar el contrato de la API antes de diseñar los formularios; y probar con el teclado desde la primera versión.
 
@@ -489,7 +495,7 @@ Se realizará en vivo ante el docente. Guion:
 | `U3_16_LIGHTHOUSE.png` | Auditoría Lighthouse: 100 / 100 / 100 / 82. |
 | `U3_17_GIT_LOG.png` | Historial de commits y unión de la rama. |
 | `U3_18_FOTOS_REALES_HIELO.png` | Sección de productos con las fotografías reales de hielo. |
-| **[COMPLETAR]** | Prueba con un usuario externo. |
+| `U3_19_MEJORA_TARJETAS_HOVER.png` | Mejora tras la prueba con usuario externo: tarjeta elevada al pasar el mouse. |
 
 Las capturas 01 a 12 se tomaron con la API simulada, que usa el mismo contrato que la API Laravel. Las capturas 14 y 15 se tomaron con el Backend Laravel real.
 
