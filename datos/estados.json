@@ -1,0 +1,5 @@
+[
+    { "valor": "pendiente", "nombre": "Pendiente" },
+    { "valor": "confirmado", "nombre": "Confirmado" },
+    { "valor": "cancelado", "nombre": "Cancelado" }
+]

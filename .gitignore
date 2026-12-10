@@ -1,0 +1,11 @@
+# Datos que genera la API simulada al usarla (se crean desde los archivos *-iniciales.json)
+api-simulada/datos/solicitudes.json
+api-simulada/datos/programaciones.json
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Variables de entorno o credenciales (nunca subir)
+.env

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hielos del Maipo</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <a href="#contenido" class="saltar-contenido">Saltar al contenido principal</a>
+
+    <!-- COMPONENTE: barraNavegacion -->
+    <header x-data="barraNavegacion" x-on:keydown.escape="cerrar()">
+        <h1>Hielos del Maipo</h1>
+
+        <button type="button" class="boton-menu" x-on:click="alternar()"
+                x-bind:aria-expanded="menuAbierto.toString()" aria-controls="menu-principal">
+            <span aria-hidden="true">☰</span> Menú
+        </button>
+
+        <nav id="menu-principal" aria-label="Menú principal" x-bind:class="{ 'abierto': menuAbierto }">
+            <a href="#inicio" x-on:click="cerrar()">Inicio</a>
+            <a href="#nosotros" x-on:click="cerrar()">Nosotros</a>
+            <a href="#productos" x-on:click="cerrar()">Productos</a>
+            <a href="#solicitud" x-on:click="cerrar()">Solicitud</a>
+            <a href="#contacto" x-on:click="cerrar()">Contacto</a>
+            <a href="#pedidos" x-on:click="cerrar()" class="enlace-admin">Consulta de pedidos</a>
+
+            <!-- COMPONENTE: selectorTema -->
+            <button type="button" class="boton-tema" x-data="selectorTema" x-on:click="cambiar()"
+                    x-bind:aria-pressed="(tema === 'oscuro').toString()" x-text="textoBoton">
+                Modo noche
+            </button>
+        </nav>
+    </header>
+
+    <main id="contenido" tabindex="-1" x-data>
+
+        <!-- Inicio -->
+        <section id="inicio" class="presentacion">
+            <p class="etiqueta">HIELOS DEL MAIPO</p>
+            <h2>Hielo para distintas necesidades</h2>
+            <p>Conoce nuestras opciones de ejemplo y realiza una solicitud preliminar de hielo.</p>
+            <a href="#productos" class="boton">Conocer productos</a>
+            <p class="nota">Sitio de demostración. No se realizan ventas reales.</p>
+        </section>
+
+        <!-- Nosotros -->
+        <section id="nosotros">
+            <h2>Nosotros</h2>
+            <p>Somos una empresa dedicada a la comercialización de hielo.</p>
+        </section>
+
+        <!-- Productos. COMPONENTE: catalogoProductos -->
+        <section id="productos" x-data="catalogoProductos">
+            <h2>Opciones de hielo</h2>
+            <p>Explora algunos formatos de ejemplo para realizar una solicitud preliminar.</p>
+            <p class="nota">Catálogo ilustrativo. Los formatos y su disponibilidad deben confirmarse con Hielos del Maipo.</p>
+
+            <p class="aviso-error" x-show="error" x-text="error" x-cloak role="alert"></p>
+
+            <div class="grid-productos">
+                <template x-for="producto in productos" x-bind:key="producto.id">
+                    <article class="tarjeta-producto">
+                        <h3 x-text="producto.nombre"></h3>
+                        <p x-text="producto.descripcion"></p>
+                        <button type="button" class="enlace-boton" x-on:click="verDetalle(producto)"
+                                x-bind:aria-label="'Consultar formato ' + producto.nombre">
+                            Consultar formato
+                        </button>
+                    </article>
+                </template>
+            </div>
+        </section>
+
+        <!-- Solicitud. COMPONENTE: formularioSolicitud -->
+        <section id="solicitud">
+            <h2>Solicitud de hielo</h2>
+            <p>Completa tus datos para realizar una solicitud preliminar.</p>
+            <p class="nota">Demostración académica con datos ficticios. No se realizan pagos ni ventas reales.</p>
+
+            <form id="formulario-solicitud" x-data="formularioSolicitud" x-ref="formulario" novalidate
+                  x-on:submit.prevent="enviar()" x-on:input="alCambiar()" x-on:change="alCambiar()">
+                <div class="campos-formulario">
+                    <div class="campo">
+                        <label for="nombre">Nombre completo *</label>
+                        <input type="text" id="nombre" maxlength="100" autocomplete="name" placeholder="Ingresa tu nombre"
+                               x-model="datos.nombre" x-bind:aria-invalid="(!!errores.nombre).toString()" aria-describedby="error-nombre">
+                        <p id="error-nombre" class="error-campo" x-text="errores.nombre"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico *</label>
+                        <input type="email" id="correo" autocomplete="email" placeholder="ejemplo@correo.cl"
+                               x-model="datos.correo" x-bind:aria-invalid="(!!errores.correo).toString()" aria-describedby="error-correo">
+                        <p id="error-correo" class="error-campo" x-text="errores.correo"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono *</label>
+                        <input type="tel" id="telefono" autocomplete="tel" placeholder="+56 9 1234 5678"
+                               x-model="datos.telefono" x-bind:aria-invalid="(!!errores.telefono).toString()" aria-describedby="error-telefono">
+                        <p id="error-telefono" class="error-campo" x-text="errores.telefono"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="producto">Formato de hielo *</label>
+                        <select id="producto" x-model="datos.producto"
+                                x-bind:aria-invalid="(!!errores.producto).toString()" aria-describedby="error-producto">
+                            <option value="">Selecciona una opción</option>
+                            <template x-for="producto in $store.catalogo.productos" x-bind:key="producto.id">
+                                <option x-bind:value="producto.nombre" x-text="producto.nombre"></option>
+                            </template>
+                        </select>
+                        <p id="error-producto" class="error-campo" x-text="errores.producto"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cantidad">Cantidad *</label>
+                        <input type="number" id="cantidad" min="1" step="1" placeholder="Ejemplo: 2"
+                               x-model="datos.cantidad" x-bind:aria-invalid="(!!errores.cantidad).toString()" aria-describedby="error-cantidad">
+                        <p id="error-cantidad" class="error-campo" x-text="errores.cantidad"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="fecha-requerida">Fecha en que necesitas el hielo *</label>
+                        <input type="date" id="fecha-requerida" x-bind:min="hoy"
+                               x-model="datos.fechaRequerida" x-bind:aria-invalid="(!!errores.fechaRequerida).toString()" aria-describedby="error-fecha">
+                        <p id="error-fecha" class="error-campo" x-text="errores.fechaRequerida"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="sector">Sector de entrega *</label>
+                        <input type="text" id="sector" maxlength="100" placeholder="Indica tu sector"
+                               x-model="datos.sector" x-bind:aria-invalid="(!!errores.sector).toString()" aria-describedby="error-sector">
+                        <p id="error-sector" class="error-campo" x-text="errores.sector"></p>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="comentario">Comentario (opcional)</label>
+                        <textarea id="comentario" rows="3" maxlength="300" placeholder="Escribe algún detalle adicional"
+                                  x-model="datos.comentario"></textarea>
+                    </div>
+                </div>
+
+                <!-- Resumen que cambia sin recargar la página -->
+                <div id="resumen-solicitud" aria-live="polite">
+                    <h3>Resumen de solicitud</h3>
+                    <p>Formato: <strong x-text="datos.producto || 'Sin seleccionar'"></strong></p>
+                    <p>Cantidad: <strong x-text="cantidadResumen"></strong></p>
+                    <p>Fecha requerida: <strong x-text="datos.fechaRequerida ? formatearFecha(datos.fechaRequerida) : 'Sin indicar'"></strong></p>
+                    <p>Sector: <strong x-text="datos.sector.trim() || 'Sin indicar'"></strong></p>
+                    <p>Estado: <strong x-text="estado"></strong></p>
+                </div>
+
+                <button type="submit" class="boton" x-bind:disabled="enviando"
+                        x-text="enviando ? 'Enviando...' : 'Enviar solicitud preliminar'"></button>
+
+                <p id="mensaje-solicitud" role="status" aria-live="polite" x-text="resultado"
+                   x-bind:class="estado === 'Solicitud enviada' ? 'texto-exito' : 'texto-error'"></p>
+            </form>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <p>Sección de información general de la empresa.</p>
+        </section>
+
+        <!-- CONSULTA DE PEDIDOS (administración, uso interno de la empresa) -->
+        <section id="pedidos" aria-labelledby="titulo-pedidos">
+            <p class="etiqueta">USO INTERNO</p>
+            <h2 id="titulo-pedidos">Consulta de pedidos</h2>
+            <p>Revisa las solicitudes recibidas, cambia su estado y consulta su programación de entrega.</p>
+
+            <!-- COMPONENTE: mensajesEstado -->
+            <div x-data="mensajesEstado" role="status" aria-live="polite">
+                <p class="mensaje" x-cloak x-show="$store.pedidos.mensaje.texto"
+                   x-bind:class="'mensaje-' + $store.pedidos.mensaje.tipo">
+                    <span x-text="$store.pedidos.mensaje.texto"></span>
+                    <button type="button" class="cerrar-mensaje" x-on:click="cerrar()" aria-label="Cerrar mensaje">×</button>
+                </p>
+            </div>
+
+            <!-- COMPONENTE: filtrosPedidos -->
+            <form class="filtros" x-data="filtrosPedidos" x-on:submit.prevent role="search" aria-label="Filtrar pedidos">
+                <div class="campo">
+                    <label for="filtro-estado">Estado</label>
+                    <select id="filtro-estado" x-model="$store.pedidos.filtroEstado" x-on:change="cambiarEstado()">
+                        <option value="">Todos los estados</option>
+                        <template x-for="estado in $store.pedidos.estados" x-bind:key="estado.valor">
+                            <option x-bind:value="estado.valor" x-text="estado.nombre"></option>
+                        </template>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="buscar-cliente">Buscar cliente en esta página</label>
+                    <input type="search" id="buscar-cliente" placeholder="Ejemplo: Muñoz"
+                           x-model.debounce.300ms="$store.pedidos.busqueda">
+                </div>
+                <button type="button" class="boton boton-secundario" x-on:click="limpiar()" x-bind:disabled="!hayFiltros">
+                    Limpiar filtros
+                </button>
+            </form>
+
+            <!-- COMPONENTE: tablaPedidos -->
+            <div x-data="tablaPedidos">
+                <p class="estado-carga" x-show="$store.pedidos.cargando" role="status">Cargando pedidos...</p>
+
+                <div class="aviso-error" x-cloak x-show="$store.pedidos.errorCarga" role="alert">
+                    <p x-text="$store.pedidos.errorCarga"></p>
+                    <button type="button" class="boton boton-secundario" x-on:click="$store.pedidos.cargarPedidos()">Reintentar</button>
+                </div>
+
+                <template x-if="!$store.pedidos.cargando && !$store.pedidos.errorCarga">
+                    <div>
+                        <p class="sin-resultados" x-show="$store.pedidos.pedidosVisibles.length === 0">
+                            No hay pedidos que coincidan con los filtros.
+                        </p>
+
+                        <div class="tabla-contenedor" x-show="$store.pedidos.pedidosVisibles.length > 0">
+                            <table>
+                                <caption class="solo-lector">Solicitudes de pedido</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">N°</th>
+                                        <th scope="col">Cliente</th>
+                                        <th scope="col">Cantidad</th>
+                                        <th scope="col">Fecha requerida</th>
+                                        <th scope="col">Estado</th>
+                                        <th scope="col">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template x-for="pedido in $store.pedidos.pedidosVisibles" x-bind:key="pedido.id">
+                                        <tr>
+                                            <td data-columna="N°" x-text="pedido.id"></td>
+                                            <td data-columna="Cliente">
+                                                <span x-text="pedido.cliente"></span>
+                                                <span class="dato-secundario" x-text="'Registrado: ' + formatearFechaHora(pedido.created_at)"></span>
+                                            </td>
+                                            <td data-columna="Cantidad" x-text="pedido.cantidad"></td>
+                                            <td data-columna="Fecha requerida" class="sin-salto" x-text="formatearFecha(pedido.fecha_requerida)"></td>
+                                            <td data-columna="Estado">
+                                                <label class="solo-lector" x-bind:for="'estado-' + pedido.id"
+                                                       x-text="'Estado del pedido ' + pedido.id"></label>
+                                                <select class="selector-estado" x-bind:id="'estado-' + pedido.id"
+                                                        x-bind:class="'estado-' + pedido.estado"
+                                                        x-bind:value="pedido.estado"
+                                                        x-bind:disabled="cambiandoId === pedido.id"
+                                                        x-on:change="elegirEstado(pedido, $event.target.value)">
+                                                    <template x-for="estado in $store.pedidos.estados" x-bind:key="estado.valor">
+                                                        <option x-bind:value="estado.valor" x-text="estado.nombre"
+                                                                x-bind:selected="estado.valor === pedido.estado"></option>
+                                                    </template>
+                                                </select>
+                                                <button type="button" class="boton-accion" x-cloak
+                                                        x-show="hayCambio(pedido)"
+                                                        x-bind:disabled="cambiandoId === pedido.id"
+                                                        x-on:click="cambiarEstado(pedido)"
+                                                        x-bind:aria-label="'Aplicar cambio de estado del pedido ' + pedido.id">Aplicar</button>
+                                            </td>
+                                            <td data-columna="Acciones" class="acciones">
+                                                <button type="button" class="boton-accion" x-on:click="verDetalle(pedido)"
+                                                        x-bind:aria-label="'Ver pedido ' + pedido.id">Ver</button>
+                                                <button type="button" class="boton-accion" x-on:click="editar(pedido)"
+                                                        x-bind:aria-label="'Editar pedido ' + pedido.id">Editar</button>
+                                                <button type="button" class="boton-accion boton-peligro" x-on:click="eliminar(pedido)"
+                                                        x-bind:aria-label="'Eliminar pedido ' + pedido.id">Eliminar</button>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <nav class="paginacion" aria-label="Páginas de pedidos" x-show="$store.pedidos.total > 0">
+                            <button type="button" class="boton boton-secundario"
+                                    x-bind:disabled="$store.pedidos.pagina <= 1"
+                                    x-on:click="irAPagina($store.pedidos.pagina - 1)">Anterior</button>
+                            <span x-text="textoPaginacion"></span>
+                            <button type="button" class="boton boton-secundario"
+                                    x-bind:disabled="$store.pedidos.pagina >= $store.pedidos.ultimaPagina"
+                                    x-on:click="irAPagina($store.pedidos.pagina + 1)">Siguiente</button>
+                        </nav>
+                    </div>
+                </template>
+            </div>
+        </section>
+    </main>
+
+    <!-- VENTANA: detalle de producto (ventanaModal reutilizado) -->
+    <dialog x-data="ventanaModal('producto')" aria-labelledby="titulo-producto">
+        <button type="button" class="cerrar-ventana" x-on:click="cerrarVentana()" aria-label="Cerrar ventana">×</button>
+        <p class="etiqueta">FORMATO DE EJEMPLO</p>
+        <h2 id="titulo-producto" x-text="$store.pedidos.productoSeleccionado?.nombre"></h2>
+        <p x-text="$store.pedidos.productoSeleccionado?.descripcion"></p>
+        <p class="nota">Formato ilustrativo. La disponibilidad y las condiciones deben confirmarse con Hielos del Maipo.</p>
+        <a href="#solicitud" class="boton" x-on:click="cerrarVentana()">Ir a solicitud</a>
+    </dialog>
+
+    <!-- VENTANA: detalle del pedido. COMPONENTE: detallePedido -->
+    <dialog x-data="ventanaModal('detalle')" aria-labelledby="titulo-detalle">
+        <div x-data="detallePedido">
+            <button type="button" class="cerrar-ventana" x-on:click="cerrarVentana()" aria-label="Cerrar detalle">×</button>
+            <p x-show="cargando" role="status">Cargando pedido...</p>
+            <p x-show="error" class="error-campo" role="alert" x-text="error"></p>
+
+            <template x-if="pedido">
+                <div>
+                    <p class="etiqueta" x-text="'PEDIDO N° ' + pedido.id"></p>
+                    <h2 id="titulo-detalle" x-text="pedido.cliente"></h2>
+                    <dl class="datos-detalle">
+                        <dt>Cantidad</dt>
+                        <dd x-text="pedido.cantidad"></dd>
+                        <dt>Fecha requerida</dt>
+                        <dd x-text="formatearFecha(pedido.fecha_requerida)"></dd>
+                        <dt>Estado</dt>
+                        <dd x-text="$store.pedidos.nombreEstado(pedido.estado)"></dd>
+                        <dt>Registrado (hora de Chile)</dt>
+                        <dd x-text="formatearFechaHora(pedido.created_at)"></dd>
+                    </dl>
+
+                    <h3>Programación de entrega</h3>
+                    <p class="nota" x-show="avisoProgramacion" x-text="avisoProgramacion"></p>
+                    <p x-show="!avisoProgramacion && programaciones.length === 0">Este pedido aún no tiene una entrega programada.</p>
+                    <ul class="lista-programacion">
+                        <template x-for="entrega in programaciones" x-bind:key="entrega.id">
+                            <li>
+                                <strong x-text="formatearFecha(entrega.fecha_entrega) + ' · ' + textoFranja(entrega.franja_horaria)"></strong>
+                                <span x-text="'Estado: ' + textoEstadoEntrega(entrega.estado)"></span>
+                                <span x-show="entrega.direccion_entrega" x-text="'Dirección: ' + entrega.direccion_entrega"></span>
+                                <span x-show="entrega.observaciones" x-text="'Observaciones: ' + entrega.observaciones"></span>
+                            </li>
+                        </template>
+                    </ul>
+
+                    <div class="botones-formulario">
+                        <button type="button" class="boton" x-on:click="editar()">Editar</button>
+                        <button type="button" class="boton boton-secundario" x-on:click="cerrarVentana()">Cerrar</button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </dialog>
+
+    <!-- VENTANA: edición del pedido. COMPONENTE: edicionPedido -->
+    <dialog x-data="ventanaModal('editar')" aria-labelledby="titulo-editar">
+        <div x-data="edicionPedido">
+            <button type="button" class="cerrar-ventana" x-on:click="cerrarVentana()" aria-label="Cerrar edición">×</button>
+            <h2 id="titulo-editar" x-text="'Editar pedido N° ' + ($store.pedidos.pedidoEnEdicion?.id || '')"></h2>
+
+            <form x-ref="formEdicion" novalidate x-on:submit.prevent="guardar()">
+                <div class="campo">
+                    <label for="editar-cliente">Cliente *</label>
+                    <input type="text" id="editar-cliente" maxlength="100" autofocus x-model="datos.cliente"
+                           x-bind:aria-invalid="(!!errores.cliente).toString()" aria-describedby="error-editar-cliente">
+                    <p id="error-editar-cliente" class="error-campo" x-text="errores.cliente"></p>
+                </div>
+                <div class="campo">
+                    <label for="editar-cantidad">Cantidad *</label>
+                    <input type="number" id="editar-cantidad" min="1" step="1" x-model="datos.cantidad"
+                           x-bind:aria-invalid="(!!errores.cantidad).toString()" aria-describedby="error-editar-cantidad">
+                    <p id="error-editar-cantidad" class="error-campo" x-text="errores.cantidad"></p>
+                </div>
+                <div class="campo">
+                    <label for="editar-fecha">Fecha requerida *</label>
+                    <input type="date" id="editar-fecha" x-model="datos.fecha_requerida"
+                           x-bind:aria-invalid="(!!errores.fecha_requerida).toString()" aria-describedby="error-editar-fecha">
+                    <p id="error-editar-fecha" class="error-campo" x-text="errores.fecha_requerida"></p>
+                </div>
+                <div class="campo">
+                    <label for="editar-estado">Estado *</label>
+                    <select id="editar-estado" x-model="datos.estado"
+                            x-bind:aria-invalid="(!!errores.estado).toString()" aria-describedby="error-editar-estado">
+                        <template x-for="estado in $store.pedidos.estados" x-bind:key="estado.valor">
+                            <option x-bind:value="estado.valor" x-text="estado.nombre"></option>
+                        </template>
+                    </select>
+                    <p id="error-editar-estado" class="error-campo" x-text="errores.estado"></p>
+                </div>
+                <div class="botones-formulario">
+                    <button type="submit" class="boton" x-bind:disabled="guardando"
+                            x-text="guardando ? 'Guardando...' : 'Guardar cambios'"></button>
+                    <button type="button" class="boton boton-secundario" x-on:click="cerrarVentana()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- VENTANA: confirmar eliminación. COMPONENTE: confirmarEliminacion -->
+    <dialog x-data="ventanaModal('eliminar')" aria-labelledby="titulo-eliminar" aria-describedby="texto-eliminar">
+        <div x-data="confirmarEliminacion">
+            <h2 id="titulo-eliminar">¿Eliminar pedido?</h2>
+            <p id="texto-eliminar">
+                Se eliminará el pedido N° <strong x-text="$store.pedidos.pedidoAEliminar?.id"></strong>
+                de <strong x-text="$store.pedidos.pedidoAEliminar?.cliente"></strong>.
+                Esta acción no se puede deshacer.
+            </p>
+            <div class="botones-formulario">
+                <button type="button" class="boton boton-peligro" x-on:click="confirmar()" x-bind:disabled="eliminando"
+                        x-text="eliminando ? 'Eliminando...' : 'Sí, eliminar'"></button>
+                <button type="button" class="boton boton-secundario" x-on:click="cerrarVentana()" autofocus>Cancelar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <footer>
+        <p>Hielos del Maipo - Proyecto académico</p>
+    </footer>
+
+    <!-- 1) Configuración y servicios  2) Componentes  3) Alpine.js local al final, con defer -->
+    <script src="js/config.js"></script>
+    <script src="js/fechas.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/estado.js"></script>
+    <script src="js/componentes/barra-navegacion.js"></script>
+    <script src="js/componentes/selector-tema.js"></script>
+    <script src="js/componentes/catalogo-productos.js"></script>
+    <script src="js/componentes/formulario-solicitud.js"></script>
+    <script src="js/componentes/mensajes-estado.js"></script>
+    <script src="js/componentes/filtros-pedidos.js"></script>
+    <script src="js/componentes/tabla-pedidos.js"></script>
+    <script src="js/componentes/ventana-modal.js"></script>
+    <script src="js/componentes/detalle-pedido.js"></script>
+    <script src="js/componentes/edicion-pedido.js"></script>
+    <script src="js/componentes/confirmar-eliminacion.js"></script>
+    <script defer src="js/vendor/alpine.min.js"></script>
+</body>
+</html>

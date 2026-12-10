@@ -1,0 +1,8 @@
+[
+    { "id": 1, "nombre": "Bolsa de 1 kg", "descripcion": "Formato pequeño de ejemplo." },
+    { "id": 2, "nombre": "Bolsa de 3 kg", "descripcion": "Formato mediano de ejemplo." },
+    { "id": 3, "nombre": "Bolsa de 5 kg", "descripcion": "Formato familiar de ejemplo." },
+    { "id": 4, "nombre": "Bolsa de 10 kg", "descripcion": "Formato grande de ejemplo." },
+    { "id": 5, "nombre": "Pack de bolsas", "descripcion": "Opción referencial por paquete." },
+    { "id": 6, "nombre": "Pedido por volumen", "descripcion": "Opción referencial para comercios." }
+]
