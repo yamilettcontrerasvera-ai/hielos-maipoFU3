@@ -239,6 +239,21 @@ p {
     margin-top: 30px;
 }
 
+/* Fotografías reales de hielo */
+.galeria-hielo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.galeria-hielo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
 .tarjeta-producto {
     background-color: var(--superficie);
     border: 1px solid var(--borde);
@@ -624,5 +639,9 @@ footer p {
 @media (max-width: 600px) {
     .grid-productos {
         grid-template-columns: 1fr;
+    }
+
+    .galeria-hielo {
+        gap: 10px;
     }
 }

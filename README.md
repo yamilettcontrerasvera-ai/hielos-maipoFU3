@@ -77,6 +77,7 @@ No se necesita Node.js, npm ni Internet: Alpine.js está guardado en `js/vendor/
 hielos-maipo-u3/
 ├── index.html                    Página (U1 y U2) + sección "Consulta de pedidos" (U3)
 ├── css/estilos.css               Estilos, modo día/noche y diseño adaptable
+├── img/                          Fotografías reales de hielo (Pexels), reducidas para la web
 ├── datos/
 │   ├── estados.json              Estados de un pedido (pendiente, confirmado, cancelado)
 │   └── productos.json            Formatos de hielo del catálogo
@@ -121,15 +122,15 @@ selectorTema         │ "Consultar formato"                          │ Ver / 
 | --- | --- | --- | --- | --- |
 | `barraNavegacion` | `js/componentes/barra-navegacion.js` (líneas 1-17) · `index.html` 13-36 | Menú principal. En celular abre el menú hamburguesa y lo **cierra solo** al elegir una opción o con Escape. | — | Contiene a `selectorTema` y el enlace a "Consulta de pedidos". |
 | `selectorTema` | `selector-tema.js` (1-29) · `index.html` 30-34 | Cambia entre modo día y noche y lo guarda en el navegador. | Preferencia del sistema operativo (`prefers-color-scheme`). | Cambia las variables de color de todo el sitio. |
-| `catalogoProductos` | `catalogo-productos.js` (1-26) · `index.html` 55-75 | Dibuja las tarjetas de los formatos a partir de `datos/productos.json`. | Lista de productos. | Comparte la lista con `formularioSolicitud` y abre `ventanaModal('producto')`. |
-| `formularioSolicitud` | `formulario-solicitud.js` (1-87) · `index.html` 77-163 | Formulario del cliente: valida, muestra el resumen dinámico y registra la solicitud (**POST**). | Productos y datos que escribe el cliente. | Usa `validaciones` y `fechas`; al registrar, actualiza `tablaPedidos`. |
-| `filtrosPedidos` | `filtros-pedidos.js` (1-22) · `index.html` 186-205 | Filtro por estado (lo resuelve el Backend) y búsqueda por cliente. | Estados de `datos/estados.json`. | Cambia el estado compartido; `tablaPedidos` se actualiza. |
-| `tablaPedidos` | `tabla-pedidos.js` (1-79) · `index.html` 207-289 | Tabla con N°, cliente, cantidad, fecha requerida, estado y acciones. Paginación, estados de carga, error y sin resultados. Cambio de estado (**PATCH**) con botón "Aplicar". | Página de pedidos del Backend. | Abre `detallePedido`, `edicionPedido` y `confirmarEliminacion`. |
-| `detallePedido` | `detalle-pedido.js` (1-63) · `index.html` 303-346 | Muestra un pedido (**GET /{id}**) y su **programación de entrega** (**GET programaciones-entrega**). | Id del pedido seleccionado. | Dentro de `ventanaModal('detalle')`; su botón "Editar" abre `edicionPedido`. |
-| `edicionPedido` | `edicion-pedido.js` (1-66) · `index.html` 348-390 | Edita cliente, cantidad, fecha requerida y estado (**PUT**). | Pedido a editar y estados. | Usa las mismas `validaciones` que el formulario del cliente. |
-| `confirmarEliminacion` | `confirmar-eliminacion.js` (1-25) · `index.html` 392-407 | Pide confirmación y elimina (**DELETE**). | Pedido a eliminar. | Dentro de `ventanaModal('eliminar')`; recarga la página de la tabla. |
-| `mensajesEstado` | `mensajes-estado.js` (1-21) · `index.html` 177-184 | Avisos de éxito y error. Los de éxito se ocultan solos a los 5 segundos. | Mensaje del estado compartido. | Lo usan la tabla, la edición y la eliminación. |
-| `ventanaModal(nombre)` | `ventana-modal.js` (1-32) · `index.html` 293, 303, 348 y 392 | **Componente reutilizable** para cualquier ventana `<dialog>`: abre, cierra con Escape y devuelve el foco al botón que la abrió. | El nombre de la ventana (parámetro). | Se usa **4 veces**: producto, detalle, editar y eliminar. |
+| `catalogoProductos` | `catalogo-productos.js` (1-26) · `index.html` 55-86 | Dibuja las tarjetas de los formatos a partir de `datos/productos.json`. | Lista de productos. | Comparte la lista con `formularioSolicitud` y abre `ventanaModal('producto')`. |
+| `formularioSolicitud` | `formulario-solicitud.js` (1-87) · `index.html` 88-174 | Formulario del cliente: valida, muestra el resumen dinámico y registra la solicitud (**POST**). | Productos y datos que escribe el cliente. | Usa `validaciones` y `fechas`; al registrar, actualiza `tablaPedidos`. |
+| `filtrosPedidos` | `filtros-pedidos.js` (1-22) · `index.html` 197-216 | Filtro por estado (lo resuelve el Backend) y búsqueda por cliente. | Estados de `datos/estados.json`. | Cambia el estado compartido; `tablaPedidos` se actualiza. |
+| `tablaPedidos` | `tabla-pedidos.js` (1-79) · `index.html` 218-300 | Tabla con N°, cliente, cantidad, fecha requerida, estado y acciones. Paginación, estados de carga, error y sin resultados. Cambio de estado (**PATCH**) con botón "Aplicar". | Página de pedidos del Backend. | Abre `detallePedido`, `edicionPedido` y `confirmarEliminacion`. |
+| `detallePedido` | `detalle-pedido.js` (1-63) · `index.html` 314-357 | Muestra un pedido (**GET /{id}**) y su **programación de entrega** (**GET programaciones-entrega**). | Id del pedido seleccionado. | Dentro de `ventanaModal('detalle')`; su botón "Editar" abre `edicionPedido`. |
+| `edicionPedido` | `edicion-pedido.js` (1-66) · `index.html` 359-401 | Edita cliente, cantidad, fecha requerida y estado (**PUT**). | Pedido a editar y estados. | Usa las mismas `validaciones` que el formulario del cliente. |
+| `confirmarEliminacion` | `confirmar-eliminacion.js` (1-25) · `index.html` 403-418 | Pide confirmación y elimina (**DELETE**). | Pedido a eliminar. | Dentro de `ventanaModal('eliminar')`; recarga la página de la tabla. |
+| `mensajesEstado` | `mensajes-estado.js` (1-21) · `index.html` 188-195 | Avisos de éxito y error. Los de éxito se ocultan solos a los 5 segundos. | Mensaje del estado compartido. | Lo usan la tabla, la edición y la eliminación. |
+| `ventanaModal(nombre)` | `ventana-modal.js` (1-32) · `index.html` 305, 315, 360 y 404 | **Componente reutilizable** para cualquier ventana `<dialog>`: abre, cierra con Escape y devuelve el foco al botón que la abrió. | El nombre de la ventana (parámetro). | Se usa **4 veces**: producto, detalle, editar y eliminar. |
 
 **Módulos reutilizables** (no son componentes visuales, pero los usan varios componentes):
 
@@ -274,7 +275,7 @@ Todas las peticiones están en `js/api.js` y usan `Accept: application/json` y `
 | 9 | **Seguridad en el Frontend** | Reducir riesgos al mostrar y enviar datos. | `x-text`, validación, campos permitidos. | Sección 9 | Previene XSS y envío de datos no esperados. |
 | 10 | **Optimización de peticiones** | Menos carga para el servidor y el navegador. | Datos que se piden una vez, búsqueda local y actualización de una sola fila. | Sección 10 | Medido en las pruebas (peticiones registradas). |
 | 11 | **Nomenclatura clara y comentarios útiles** | Que otra persona continúe el proyecto. | Nombres en español que dicen lo que hacen (`cargarPedidos`, `hayCambio`) y un comentario al inicio de cada archivo. | Todos los archivos de `js/` | Facilita la continuidad del proyecto por terceros. |
-| 12 | **Datos fuera del HTML** | Evitar contenido repetido. | El catálogo y la lista del formulario se generan con `x-for` desde un JSON. | `datos/productos.json`, `index.html` 64-74 y 107-109 | En U2 los 6 formatos estaban escritos 2 veces en el HTML. |
+| 12 | **Datos fuera del HTML** | Evitar contenido repetido. | El catálogo y la lista del formulario se generan con `x-for` desde un JSON. | `datos/productos.json`, `index.html` 74-85 y 123-125 | En U2 los 6 formatos estaban escritos 2 veces en el HTML. |
 
 ---
 
@@ -308,6 +309,7 @@ Todas las peticiones están en `js/api.js` y usan `Accept: application/json` y `
 | 4 | Después de editar o cambiar un estado se podría volver a pedir toda la lista. | Se reemplaza solo la fila con la respuesta del Backend (`reemplazarPedido`). | 1 petición en vez de 2 por cada edición o cambio de estado. |
 | 5 | El detalle necesita el pedido y su programación. | Ambas peticiones se hacen **al mismo tiempo** (`Promise.allSettled`). | El detalle carga en el tiempo de la petición más lenta, no en la suma de ambas. |
 | 6 | Mostrar todos los pedidos de una vez sería lento cuando haya cientos. | Se usa la **paginación del Backend** (5 por página). | Cada respuesta es pequeña, aunque crezca la base de datos. |
+| 7 | Las fotos de hielo descargadas pesaban entre 1,0 y 1,5 MB cada una (más de 3500 px de ancho). | Se redujeron a 600 × 800 px (entre 45 y 80 KB) y se cargan con `loading="lazy"`, con `width` y `height` para que la página no "salte" al cargarlas (`index.html` 61-70). | Cerca de 4 MB menos por visita. |
 
 **Auditoría de rendimiento (Lighthouse):** realizada el 10-12-2026 en Chrome (F12 → Lighthouse, modo Navigation, Desktop) sobre `http://localhost:5500/#pedidos` con el Backend Laravel encendido. Resultado: **Performance 100, Accessibility 100, Best Practices 100, SEO 82**. First Contentful Paint 0,4 s y Largest Contentful Paint 0,6 s. Captura: `evidencias/U3_16_LIGHTHOUSE.png`. El puntaje de SEO (posicionamiento en buscadores) no se trabajó porque la evaluación no lo pide.
 
@@ -319,6 +321,7 @@ Todas las peticiones están en `js/api.js` y usan `Accept: application/json` y `
 
 | Criterio | Aplicación |
 | --- | --- |
+| 1.1.1 Contenido no textual | Cada fotografía de hielo tiene un texto alternativo (`alt`) que describe lo que muestra. |
 | 1.3.1 Información y relaciones | Tabla con `<th scope="col">` y `<caption>`; cada campo tiene `<label for>`. |
 | 1.4.3 Contraste mínimo | Colores revisados en modo día y en modo noche (0 errores de contraste en la prueba automática). |
 | 1.4.10 Adaptación | En celular la tabla se convierte en tarjetas y el menú pasa a ser hamburguesa. |
@@ -485,6 +488,7 @@ Se realizará en vivo ante el docente. Guion:
 | `U3_15_RED_GET_LARAVEL_200.png` | Pestaña Red: GET a la API Laravel con respuesta 200 OK. |
 | `U3_16_LIGHTHOUSE.png` | Auditoría Lighthouse: 100 / 100 / 100 / 82. |
 | `U3_17_GIT_LOG.png` | Historial de commits y unión de la rama. |
+| `U3_18_FOTOS_REALES_HIELO.png` | Sección de productos con las fotografías reales de hielo. |
 | **[COMPLETAR]** | Prueba con un usuario externo. |
 
 Las capturas 01 a 12 se tomaron con la API simulada, que usa el mismo contrato que la API Laravel. Las capturas 14 y 15 se tomaron con el Backend Laravel real.
