@@ -6,7 +6,7 @@
 | --- | --- |
 | Equipo | **[COMPLETAR: nombre del grupo]** |
 | Integrante | Yamilett Contreras Vera |
-| Repositorio (público) | **[COMPLETAR: enlace de GitHub]** |
+| Repositorio (público) | https://github.com/yamilettcontrerasvera-ai/hielos-maipoFU3 |
 | Framework | Alpine.js 3.17.5 (archivo local, el mismo de la U2) |
 | Backend que consume | API Laravel de Hielos del Maipo (ramo Desarrollo Backend) |
 
@@ -309,7 +309,7 @@ Todas las peticiones están en `js/api.js` y usan `Accept: application/json` y `
 | 5 | El detalle necesita el pedido y su programación. | Ambas peticiones se hacen **al mismo tiempo** (`Promise.allSettled`). | El detalle carga en el tiempo de la petición más lenta, no en la suma de ambas. |
 | 6 | Mostrar todos los pedidos de una vez sería lento cuando haya cientos. | Se usa la **paginación del Backend** (5 por página). | Cada respuesta es pequeña, aunque crezca la base de datos. |
 
-**Auditoría de rendimiento (Lighthouse):** **[COMPLETAR: en Chrome, F12 → Lighthouse → Analizar. Guardar la captura del puntaje de Rendimiento y Accesibilidad]**
+**Auditoría de rendimiento (Lighthouse):** realizada el 10-12-2026 en Chrome (F12 → Lighthouse, modo Navigation, Desktop) sobre `http://localhost:5500/#pedidos` con el Backend Laravel encendido. Resultado: **Performance 100, Accessibility 100, Best Practices 100, SEO 82**. First Contentful Paint 0,4 s y Largest Contentful Paint 0,6 s. Captura: `evidencias/U3_16_LIGHTHOUSE.png`. El puntaje de SEO (posicionamiento en buscadores) no se trabajó porque la evaluación no lo pide.
 
 ---
 
@@ -410,16 +410,27 @@ Todas las peticiones están en `js/api.js` y usan `Accept: application/json` y `
 
 ## 13. Control de versiones
 
-Repositorio público: **[COMPLETAR: enlace]**
+Repositorio público: https://github.com/yamilettcontrerasvera-ai/hielos-maipoFU3
 
 | Rama | Contenido |
 | --- | --- |
 | `main` | Versión entregada. |
-| `desarrollo` | Integración de las funcionalidades. |
-| `feature/consulta-pedidos` | Tabla, detalle, edición y eliminación. |
-| `feature/accesibilidad` | Modo noche, menú hamburguesa y mejoras de teclado. |
+| `feature/consulta-pedidos` | Componentes de "Consulta de pedidos" (tabla, filtros, detalle, edición, eliminación) y API simulada. Se unió a `main` con `git merge --no-ff`. |
 
-> **[COMPLETAR]** Captura del historial de commits (`git log --oneline`) y, si se usaron, de los merges o pull requests.
+Historial de commits (`git log --oneline --graph`, captura `evidencias/U3_17_GIT_LOG.png`):
+
+```
+* README con los 13 puntos de la rubrica y evidencias de pruebas
+*   Une la rama feature/consulta-pedidos a main
+|\
+| * API simulada en PHP con el mismo contrato que la API Laravel
+| * Componentes de Consulta de pedidos: tabla, filtros, detalle, edicion y eliminacion
+|/
+* Conexion con la API Laravel, validaciones y manejo de fechas en hora de Chile
+* Estructura base del sitio Hielos del Maipo con Alpine.js local
+```
+
+Cada commit agrupa una parte del proyecto, y la rama `feature/consulta-pedidos` permitió desarrollar la sección nueva sin modificar `main` hasta que estuvo lista.
 
 ---
 
@@ -472,7 +483,9 @@ Se realizará en vivo ante el docente. Guion:
 | `U3_13_PRUEBAS_REGISTRO.txt` | Prueba de zona horaria y lista de peticiones realizadas. |
 | `U3_14_LARAVEL_LISTADO_REAL.png` | Tabla de pedidos con los datos reales del Backend Laravel (1019 pedidos). |
 | `U3_15_RED_GET_LARAVEL_200.png` | Pestaña Red: GET a la API Laravel con respuesta 200 OK. |
-| **[COMPLETAR]** | Auditoría Lighthouse, commits de GitHub y prueba con un usuario externo. |
+| `U3_16_LIGHTHOUSE.png` | Auditoría Lighthouse: 100 / 100 / 100 / 82. |
+| `U3_17_GIT_LOG.png` | Historial de commits y unión de la rama. |
+| **[COMPLETAR]** | Prueba con un usuario externo. |
 
 Las capturas 01 a 12 se tomaron con la API simulada, que usa el mismo contrato que la API Laravel. Las capturas 14 y 15 se tomaron con el Backend Laravel real.
 
