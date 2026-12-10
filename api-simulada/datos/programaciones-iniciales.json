@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "solicitud_pedido_id": 2,
+        "fecha_entrega": "2026-12-11",
+        "franja_horaria": "manana",
+        "direccion_entrega": "San José de Maipo, calle ficticia 123",
+        "observaciones": "Entregar antes de las 11:00.",
+        "estado": "programada",
+        "created_at": "2026-12-07T15:00:00.000000Z",
+        "updated_at": "2026-12-07T15:00:00.000000Z",
+        "deleted_at": null
+    },
+    {
+        "id": 2,
+        "solicitud_pedido_id": 4,
+        "fecha_entrega": "2026-12-13",
+        "franja_horaria": "tarde",
+        "direccion_entrega": "El Manzano, calle ficticia 45",
+        "observaciones": null,
+        "estado": "en_ruta",
+        "created_at": "2026-12-07T15:00:00.000000Z",
+        "updated_at": "2026-12-07T15:00:00.000000Z",
+        "deleted_at": null
+    },
+    {
+        "id": 3,
+        "solicitud_pedido_id": 5,
+        "fecha_entrega": "2026-12-08",
+        "franja_horaria": "manana",
+        "direccion_entrega": "Pirque centro, calle ficticia 8",
+        "observaciones": null,
+        "estado": "entregada",
+        "created_at": "2026-12-07T15:00:00.000000Z",
+        "updated_at": "2026-12-07T15:00:00.000000Z",
+        "deleted_at": null
+    },
+    {
+        "id": 4,
+        "solicitud_pedido_id": 10,
+        "fecha_entrega": "2026-12-15",
+        "franja_horaria": "tarde",
+        "direccion_entrega": null,
+        "observaciones": "Llamar al llegar.",
+        "estado": "programada",
+        "created_at": "2026-12-07T15:00:00.000000Z",
+        "updated_at": "2026-12-07T15:00:00.000000Z",
+        "deleted_at": null
+    }
+]
